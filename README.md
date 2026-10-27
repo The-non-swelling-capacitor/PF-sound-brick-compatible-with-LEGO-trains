@@ -49,6 +49,8 @@ Each locomotive running effect consists of 2 audio tracks alternating with each 
 
 There are 17 sounds in total: the first 14 are for speed levels, the next two (0014 and 0015) are for the horn, and the last one (0016) is the brake sound played when the train stops.
 
+The program logic dynamically switches between motor sound loops based on the current speed; it triggers a braking sound immediately upon detecting a stop, and independently activates a horn—every 30 seconds while in motion, or every 60 seconds while stationary.
+
 To upload sound data, I created an Arduino sketch to upload to your Arduino board and a Python script to run on your computer, which will write the data to the flash memory.
 
 However, for uploading code and data to the board, you need an interface that converts 5V Arduino signals to a safe 3.3V level.
@@ -68,6 +70,6 @@ Using it is very simple: just set all 5 switches to either FLASH or ATtiny, depe
 
 
 
-<img width="1024" height="778" alt="image" src="https://github.com/user-attachments/assets/1f54d1c1-1048-41e6-b4c4-8cd26a5eb168" />
 
-The program logic dynamically switches between motor sound loops based on the current speed; it triggers a braking sound immediately upon detecting a stop, and independently activates a horn—every 30 seconds while in motion, or every 60 seconds while stationary.
+
+<img width="1024" height="778" alt="image" src="https://github.com/user-attachments/assets/1f54d1c1-1048-41e6-b4c4-8cd26a5eb168" />
