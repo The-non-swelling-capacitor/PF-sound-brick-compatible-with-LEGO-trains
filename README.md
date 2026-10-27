@@ -20,6 +20,8 @@ The input voltage is protected by diode D2 and stabilized at 3.3 V by a linear r
 
 An integrated audio amplifier TPA3118 handles sound output from the pin 5, with its maximum power adjustable via a 10K potentiometer RV1. The maximum power limit is also set by the voltage diveder consisting of R5 and R6, but you should always adjust the power by RV1 trimmer according to your speaker. I added approx. 1 second start-up delay for the amplifier ic, made by R9 and C11, to protect speaker from a voltage peak at the output occuring when amplifier ic gets powered.
 
+I also added an option of connecting tactile switch, so you can control the functions of the device by your hand, such as switching between saved audio tracks.
+
 <img width="1278" height="812" alt="image" src="https://github.com/user-attachments/assets/a2d2814d-e4e1-420a-90c7-e1418e54d6cc" />
 *Layout showing traces*
 
