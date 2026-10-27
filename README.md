@@ -14,7 +14,9 @@ Hardware
 
 If you are familiar with electronics, it should be quite easy for you to figure out how does it work.
 The core of the circuit is an ATtiny84A microcontroller, which processes input signals at the pin and manages the overall logic. Power and the control PWM signal are supplied by a LEGO Power Functions receiver via an input connector (the left pin is ground, middle two are PWM pins and 9V is on the right). A bridge rectifier ensures correct power polarity, regardless of the connector's orientation. Rectified voltage signal is lowered by voltage divider a fed at the pin 11 of the microcontroller 
+
 The input voltage is protected by diode D2 and stabilized at 3.3 V by a linear regulator, which safely powers the microcontroller and the external flash memory. Audio samples are stored permanently in a W25Q32 SPI flash memory chip. 
+
 An integrated audio amplifier TPA3118 handles sound output from the pin 5, with its maximum power adjustable via a 10K potentiometer RV1. The maximum power limit is also set by the voltage diveder consisting of R5 and R6, but you should always adjust the power by RV1 trimmer according to your speaker. I added approx. 1 second start-up delay for the amplifier ic, made by R9 and C11, to protect speaker from a voltage peak at the output occuring when amplifier ic gets powered.
 
 <img width="1278" height="812" alt="image" src="https://github.com/user-attachments/assets/a2d2814d-e4e1-420a-90c7-e1418e54d6cc" />
