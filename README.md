@@ -8,7 +8,7 @@ The heart of the device is ATtiny84 microcontroller connected with SPI flash W25
 
 
 # How does the sound board work?
-Hardware
+## Hardware
 <img width="3507" height="2480" alt="Schematic" src="https://github.com/user-attachments/assets/1b413ae2-006c-4716-93a3-94c6c8b24602" />
 *Schematic layout*
 
@@ -25,7 +25,7 @@ I also added an option of connecting tactile switch, so you can control the func
 <img width="1278" height="812" alt="image" src="https://github.com/user-attachments/assets/a2d2814d-e4e1-420a-90c7-e1418e54d6cc" />
 *Layout showing traces*
 
-Software
+## Software
 The microcontroller uses Timer1 to precisely measure the duration of incoming PWM pulses, allowing it to detect whether the system is stopped or operating at one of seven speed levels. Upon startup, the device loads a table of contents from the flash memory's base address, mapping the addresses and sizes of audio tracks. Audio playback is achieved by reading data via the SPI and outputting it through Timer0 using pulse-width modulation (PWM). 
 
 You can see that in the "sounds" folder are .raw tracks numbered from 0000 to 0017. The are made in Audacity and exported as unsigned 8-bit PCM format with 8000 Hz sample frequency. I recommend not to change the numbers! It is important for correct indexing.
