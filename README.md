@@ -6,5 +6,5 @@ The heart of the device is ATtiny84 microcontroller connected with SPI flash W25
 <img width="1278" height="812" alt="image" src="https://github.com/user-attachments/assets/a2d2814d-e4e1-420a-90c7-e1418e54d6cc" />
 *Layout showing traces*
 
-<img width="1516" height="811" alt="image" src="https://github.com/user-attachments/assets/d63fdf12-5d42-4e94-901b-342119d45457" />
+<img width="3507" height="2480" alt="Schematic" src="https://github.com/user-attachments/assets/1b413ae2-006c-4716-93a3-94c6c8b24602" />
 *Schematic layout*
