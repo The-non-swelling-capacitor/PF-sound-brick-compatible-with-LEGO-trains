@@ -57,6 +57,9 @@ However, for uploading code and data to the board, you need an interface that co
 
 ## Programming interface
 It is just a board you connect between the Sound Brick and your master Arduino board. Its role is very important: the maximum voltage of the external flash memory is lower than 5V! Be careful and never exceed the nominal voltage of 3.3 V!
+
+It uses the CD74HC4050 ic.
+
 <p align="center">
   <img src="https://github.com/user-attachments/assets/14e38a29-53bd-4937-a121-f0af423f3665" width="44%" alt="Board">
   <img src="https://github.com/user-attachments/assets/eba2ef7c-f040-47c0-b3a8-e4200bd427d5" width="53%" alt="Schematic"><br>
