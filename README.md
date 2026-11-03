@@ -64,7 +64,7 @@ However, for uploading code and data to the board, you need an interface that co
 
 ## Programming interface
 <p align="center">
-  <img width=600" alt="p5" src="https://github.com/user-attachments/assets/33b415b0-d87e-46ba-a566-3f4f8444e405"><br><sub><em>Homemade interface board with 2.54mm to 1.27mm pin socket adapter</em></sub>
+  <img width=600" alt="p5" src="https://github.com/user-attachments/assets/33b415b0-d87e-46ba-a566-3f4f8444e405"><br><sub><em>Homemade interface board with 2.54mm to 1.27mm pin socket adapter (made on a single-sided PCB)</em></sub>
 </p>
 
 It is just a board you connect between the Sound Brick and your master Arduino board. Its role is very important: the maximum voltage of the external flash memory is lower than 5V! Be careful and never exceed the nominal voltage of 3.3 V!
