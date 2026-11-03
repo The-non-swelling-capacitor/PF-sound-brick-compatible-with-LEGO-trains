@@ -1,7 +1,14 @@
 # PF sound brick compatible with LEGO trains
 With this device, you can add sound to trains and other projects compatible with LEGO® Power Functions.
 
-The heart of the device is ATtiny84 microcontroller connected with SPI flash W25Q32 used for sound data storage. Microcontroller reads PWM duty cycle coming from LEGO IR receiver and plays sound via TPA3118 audio amplifier according to it. Maximum power of the amplifier is 10 W. The maximum power can be regulated via 10K potentiometer, so you can use any speaker you want, I will be using 3W speaker in my design. 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/26915472-ae3e-4f76-8ba2-372f83f34d31" width="49.5%" alt="p1">
+  <img src="https://github.com/user-attachments/assets/ee2a08a3-d931-4516-821f-0df58a731d78" width="50%" alt="p2"><br>
+  <sub><em>PF sound brick photos</em></sub>
+</p>
+
+
+The heart of the device is ATtiny84 microcontroller connected with SPI flash W25Q32 used for sound data storage. Microcontroller reads PWM duty cycle coming from LEGO IR receiver and plays sound via TPA3118 audio amplifier according to it. Maximum power of the amplifier is 10 W. The maximum power can be regulated via 10K potentiometer, so you can use any speaker you want, I will be using miniature 3W speaker in my design. 
 
 # Quick links
 ## Operation and Schematics
@@ -56,6 +63,10 @@ To upload sound data, I created an Arduino sketch to upload to your Arduino boar
 However, for uploading code and data to the board, you need an interface that converts 5V Arduino signals to a safe 3.3V level.
 
 ## Programming interface
+<p align="center">
+  <img width=600" alt="p5" src="https://github.com/user-attachments/assets/33b415b0-d87e-46ba-a566-3f4f8444e405"><br><sub><em>Homemade interface board with 2.54mm to 1.27mm pin socket adapter</em></sub>
+</p>
+
 It is just a board you connect between the Sound Brick and your master Arduino board. Its role is very important: the maximum voltage of the external flash memory is lower than 5V! Be careful and never exceed the nominal voltage of 3.3 V!
 
 It uses first 3 buffers of the CD74HC4050 ic.
@@ -76,3 +87,12 @@ Using it is very simple: just set all 5 switches to either FLASH or ATtiny, depe
 
 
 <img width="1024" height="778" alt="image" src="https://github.com/user-attachments/assets/1f54d1c1-1048-41e6-b4c4-8cd26a5eb168" />
+
+## Thermal analysis
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/3cc9a5f1-7927-4b1a-b290-0713dff6cb5c" width="49%" alt="back">
+  <img src="https://github.com/user-attachments/assets/9c7cb646-0264-4170-94c4-86ab9a43de9d" width="49%" alt="front"><br>
+  <sub><em>Thermal analysis of the back side (left) & front side (right)</em></sub>
+</p>
+
+I used Xinfrared T2 thermal camera. After 15 minutes of operation (photographs taken while running), the hottest parts were the audio amplifier and the linear voltage regulator. The device maintains a temperature below 40 degrees Celsius at a power output of 3 W, which is a very good result. 
