@@ -70,7 +70,7 @@ Connect the speaker across **both pins of J1**. Both outputs are driven, so keep
 
 ### Sound files
 
-At power-up, the [firmware](software/PF_sound_brick/PF_sound_brick.ino) reads a table of sound IDs, addresses and lengths from flash. It waits about 1.2 seconds, plays `0015.raw` once and starts reading the receiver after the horn finishes.
+At power-up, the [firmware](software/PF_sound_brick/PF_sound_brick.ino) reads a table of sound IDs, addresses and lengths from flash. It waits about 1.2 seconds, plays `0015.raw` (horn sound) once and starts reading the receiver after the horn finishes.
 
 | Speed setting | Alternating chuffs |
 | --- | --- |
@@ -86,7 +86,7 @@ At power-up, the [firmware](software/PF_sound_brick/PF_sound_brick.ino) reads a 
 - **Brakes.** When the firmware detects a transition from motion to a stop, it interrupts the chuff and plays `0016.raw` once. The periodic horn remains active.
 - **Extra file.** The uploader includes `0017.raw`, but the firmware only uses IDs 0–16.
 
-**To use your own sounds**, replace clips in [software/sounds](software/sounds) and repeat [the sound upload](#upload-the-sounds). I exported the originals from Audacity as **headerless, mono, unsigned 8-bit PCM at 8,000 Hz**. Keep the four-digit filenames and lowercase `.raw` extension. The uploader assigns IDs by sorted position, so removing a file in the middle shifts every subsequent ID.
+**To use your own sounds**, replace clips in [software/sounds](software/sounds) and repeat [the sound upload](#upload-the-sounds). Make sure, only sounds you want to use are in the "Sounds" directory - this is what will be uploaded in your Sound brick. I exported the originals from Audacity as **headerless, mono, unsigned 8-bit PCM at 8,000 Hz**. Keep the four-digit filenames and lowercase `.raw` extension. The uploader assigns IDs by sorted position, so removing a file in the middle shifts every subsequent ID.
 
 At an 8 MHz CPU clock, Timer0 outputs one sample every four PWM cycles. The nominal playback rate is `8,000,000 / 256 / 4 = 7,812.5 Hz`, so 8 kHz recordings play about 2.3% slower.
 
