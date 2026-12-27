@@ -1,6 +1,6 @@
 # PF Sound Brick for LEGO® Trains
 
-The PF Sound Brick adds steam locomotive sounds to a LEGO Power Functions train. Plug it into the same IR receiver port as the motor. The chuffs speed up as you turn the dial, the horn sounds automatically, and the brakes squeal when you stop.
+The PF Sound Brick adds steam locomotive sounds to a LEGO® Power Functions train. Plug it into the same IR receiver port as the motor. The chuffs speed up as you turn the dial, the horn sounds automatically, and the brakes squeal when you stop.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/26915472-ae3e-4f76-8ba2-372f83f34d31" width="48%" alt="PF Sound Brick">
@@ -31,7 +31,7 @@ The PF Sound Brick adds steam locomotive sounds to a LEGO Power Functions train.
 
 ### Battery box
 
-In my tests, the standard LEGO train battery box struggled to power the motor and sound brick together on the same receiver port. I recommend a battery box that can supply more current at the same voltage.
+In my tests, the standard LEGO® train battery box struggled to power the motor and sound brick together on the same receiver port. I recommend a battery box that can supply more current at the same voltage.
 
 I plan to publish my high-current battery box as a separate project. I’ll add the link here when it’s available.
 <!-- Add the battery box repository link here. -->
