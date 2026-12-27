@@ -237,7 +237,7 @@ With the supplied files, expect **18 files** followed by flash usage statistics.
 ## First test
 
 1. Disconnect the programmer, connect the speaker to J1 and turn RV1 down. Plug the brick into the motor’s receiver port.
-2. Switch on the PF battery box. Listen for the startup horn. Raise the volume gradually and stay within the speaker’s power rating. The amplifier’s 10 W rating depends on the supply and load. RV1 has no calibrated wattage scale.
+2. Switch on the PF battery box. Listen for the startup horn. Start the locomotive and gradually turn up RV1 while the motor is running. Stay within the speaker’s power rating. The amplifier’s 10 W rating depends on the supply and load. RV1 has no calibrated wattage scale.
 3. Run through the seven speed settings in both directions. The chuffs should get faster as you increase the speed. Stop the train and listen for a single braking sound.
 
 ## Enclosure
