@@ -36,7 +36,7 @@ In my tests, the standard LEGO® train battery box struggled to power the motor 
 I plan to publish my high-current battery box as a separate project. I’ll add the link here when it’s available.
 <!-- Add the battery box repository link here. -->
 
-I have a few extra sound bricks and battery box boards for my own projects left. If you’re interested in one, feel free to contact me by email. This is purely a hobby project.
+I have a few sound bricks and battery box boards left over from my own projects. If you’re interested in one, feel free to contact me by email.
 
 ## Parts and build files
 
