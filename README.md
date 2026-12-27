@@ -10,34 +10,54 @@ The PF Sound Brick adds steam locomotive sounds to a LEGO Power Functions train.
 
 ## Contents
 
-1. [Parts and build files](#parts-and-build-files)
-2. [How it works](#how-it-works) · [Circuit](#circuit) · [Sound files](#sound-files)
-3. [Programming interface](#programming-interface)
-4. [Programming](#programming) · [Upload the sounds](#upload-the-sounds) · [Program the ATtiny84A](#program-the-attiny84a)
-5. [First test](#first-test)
-6. [Enclosure](#enclosure)
-7. [Thermal testing](#thermal-testing)
-8. [Troubleshooting](#troubleshooting)
+1. [What you’ll need](#what-youll-need) · [Battery box](#battery-box)
+2. [Parts and build files](#parts-and-build-files)
+3. [How it works](#how-it-works) · [Hardware choices](#hardware-choices) · [Circuit](#circuit) · [Sound files](#sound-files)
+4. [Programming interface](#programming-interface)
+5. [Programming](#programming) · [Upload the sounds](#upload-the-sounds) · [Program the ATtiny84A](#program-the-attiny84a)
+6. [First test](#first-test)
+7. [Enclosure](#enclosure)
+8. [Thermal testing](#thermal-testing)
+9. [Troubleshooting](#troubleshooting)
+
+## What you’ll need
+
+- Two assembled PCBs, the sound brick and the programming interface. The [build files](#parts-and-build-files) include schematics, Gerbers and a bill of materials for each board.
+- A seven-wire programming cable. My setup uses a 2.54 mm to 1.27 mm adapter between the interface and the brick.
+- A Power Functions IR receiver, a battery box and a four-wire PF plug. You can reuse the plug from a spare PF cable or buy a compatible connector on eBay.
+- A speaker that fits the [enclosure](#enclosure). I designed it around a 22 mm, 4 Ω, 3 W speaker.
+- A classic Arduino Uno or Nano, a USB cable and leads for the programming interface.
+- The Arduino IDE with [ATTinyCore](https://github.com/SpenceKonde/ATTinyCore), Python 3 and `pyserial`.
+
+### Battery box
+
+In my tests, the standard LEGO train battery box struggled to power the motor and sound brick together on the same receiver port. I recommend a battery box that can supply more current at the same voltage.
+
+I plan to publish my high-current battery box as a separate project. I’ll add the link here when it’s available.
+<!-- Add the battery box repository link here. -->
+
+If you’d like a fully assembled sound brick, feel free to email me.
 
 ## Parts and build files
 
 | Board | Schematic | Parts list | PCB files |
 | --- | --- | --- | --- |
-| [Sound brick](hardware/sound%20brick) | [Circuit](hardware/sound%20brick/Schematic.JPG) | [PDF](hardware/sound%20brick/BOM_PF_sound_brick.csv.pdf) | [Gerbers](hardware/sound%20brick/Gerbers.zip) |
-| [Programming interface](hardware/programing%20interface) | [Circuit](hardware/programing%20interface/Schematic.JPG) | [PDF](hardware/programing%20interface/BOM_ATtiny_interface.csv.pdf) | [Gerbers](hardware/programing%20interface/Gerbers.zip) |
-
-You’ll also need the following items.
-
-- A Power Functions IR receiver, a battery box and a four-wire PF plug. You can reuse the plug from a spare PF cable or buy a compatible connector.
-- A speaker that fits the [enclosure](#enclosure). I designed it around a 22 mm, 4 Ω, 3 W speaker.
-- A classic Arduino Uno or Nano, a USB cable and leads for the programming interface.
-- The Arduino IDE with [ATTinyCore](https://github.com/SpenceKonde/ATTinyCore), Python 3 and `pyserial`.
-
-**Battery box.** In my tests, the standard LEGO train battery box struggled to power the motor and sound brick together on the same receiver port. I recommend a battery box that can supply more current at the same voltage.
+| [Sound brick](hardware/sound%20brick) | [Circuit](hardware/sound%20brick/Schematic.JPG) | [PDF](hardware/sound%20brick/BOM_PF_sound_brick.csv.pdf) | [Gerbers – sound brick](hardware/sound%20brick/Gerbers_sound_brick.zip) |
+| [Programming interface](hardware/programing%20interface) | [Circuit](hardware/programing%20interface/Schematic.JPG) | [PDF](hardware/programing%20interface/BOM_ATtiny_interface.csv.pdf) | [Gerbers – programming interface](hardware/programing%20interface/Gerbers_programming_interface.zip) |
 
 ## How it works
 
 The brick follows the speed setting sent to the motor. It has no wheel sensor, so the chuffs follow the controller even if the wheels slip or the motor stalls.
+
+### Hardware choices
+
+**Why the [ATtiny84A](https://www.microchip.com/en-us/product/ATtiny84A)?** Its two timers let the brick measure motor pulses and play audio at the same time. Timer1 measures the receiver signal while Timer0 drives the PWM audio output. The internal 8 MHz oscillator saves space on the PCB, and the USI peripheral handles communication with the flash chip over SPI.
+
+**Why external flash?** One second of mono, unsigned 8-bit audio at 8 kHz takes 8,000 bytes. That would fill almost all of the ATtiny84A’s **8 KB of program flash** before leaving room for the firmware. Even the short startup horn takes 8,670 bytes.
+
+The Winbond W25Q32JV provides **32 Mbit (4 MiB, or 4,194,304 bytes)** of nonvolatile storage, 512 times the capacity of the ATtiny’s program flash. The firmware keeps the sound index in its 512 bytes of SRAM and reads the audio one sample at a time. This lets you change the recordings without recompiling the firmware. The uploader reserves the first 4 KiB for the index and starts each clip on a new 4 KiB sector boundary.
+
+**Why a Class-D amplifier?** A small battery-powered train has little room for cooling. The TPA3138D2 uses a switching output stage to keep power losses low and can run directly from the PF supply. A single speaker fits the enclosure, so the board uses only the right channel.
 
 ### Circuit
 
@@ -59,7 +79,7 @@ D2 protects the regulator input against reverse polarity. The regulator supplies
 
 **Audio output.** The ATtiny84A reads samples over SPI and generates PWM on PB2 (pin 5) using Timer0. R4 and C7 filter the signal before it reaches the 10 kΩ volume trimmer (RV1) and the right channel of the [Texas Instruments TPA3138D2](https://www.ti.com/product/TPA3138D2).
 
-Connect the speaker across **both pins of J1**. Both outputs are driven, so keep both speaker leads isolated from ground. R5 and R6 set the amplifier’s power limit. R9 and C11 delay startup to reduce the power-on pop.
+Connect the speaker across **both pins of J1**. Both outputs are driven, so keep both speaker leads isolated from ground. R5 and R6 set the amplifier’s power limit. I added R9 and C11 to delay amplifier startup by about a second and reduce the power-on pop.
 
 **Optional button.** SW1 and R13 can be left unpopulated. The current firmware ignores the button. You could add a handler to trigger the horn manually.
 
@@ -86,7 +106,7 @@ At power-up, the [firmware](software/PF_sound_brick/PF_sound_brick.ino) reads a 
 - **Brakes.** When the firmware detects a transition from motion to a stop, it interrupts the chuff and plays `0016.raw` once. The periodic horn remains active.
 - **Extra file.** The uploader includes `0017.raw`, but the firmware only uses IDs 0–16.
 
-**To use your own sounds**, replace clips in [software/sounds](software/sounds) and repeat [the sound upload](#upload-the-sounds). Make sure, only sounds you want to use are in the "Sounds" directory - this is what will be uploaded in your Sound brick. I exported the originals from Audacity as **headerless, mono, unsigned 8-bit PCM at 8,000 Hz**. Keep the four-digit filenames and lowercase `.raw` extension. The uploader assigns IDs by sorted position, so removing a file in the middle shifts every subsequent ID.
+**To use your own sounds**, replace clips in [software/sounds](software/sounds) and repeat [the sound upload](#upload-the-sounds). Keep only the clips you want to upload in the `sounds` folder. The script sends every `.raw` file it finds there. I exported the originals from Audacity as **headerless, mono, unsigned 8-bit PCM at 8,000 Hz**. Keep the four-digit filenames and lowercase `.raw` extension. The uploader assigns IDs by sorted position, so removing a file in the middle shifts every subsequent ID.
 
 At an 8 MHz CPU clock, Timer0 outputs one sample every four PWM cycles. The nominal playback rate is `8,000,000 / 256 / 4 = 7,812.5 Hz`, so 8 kHz recordings play about 2.3% slower.
 
@@ -100,6 +120,10 @@ At an 8 MHz CPU clock, Timer0 outputs one sample every four PWM cycles. The nomi
 > [!WARNING]
 > Disconnect the PF battery before programming. Use the Arduino’s **3.3 V** pin and the programming interface. Direct 5 V signals can damage the flash chip. Disconnect power before changing jumpers or wiring.
 
+![Arduino Uno or Nano wiring to the six pins of J5 on the programming interface](docs/arduino-interface.svg)
+
+The diagram follows the component side of the interface. Arduino pin positions vary by board, so use the printed pin names.
+
 The CD74HC4050 shifts the Arduino’s output signals to 3.3 V. Wire the Arduino to **J5 on the interface** in the order printed on the PCB.
 
 | J5 pin | Uno / Nano | Function |
@@ -111,7 +135,7 @@ The CD74HC4050 shifts the Arduino’s output signals to 3.3 V. Wire the Arduino 
 | 5 | D13 | SPI clock |
 | 6 | 3.3 V | Target supply |
 
-Connect **J3 on the interface** to **J5 on the sound brick**. Match pin 1 (GND) at both ends. Set all five jumpers to the same side.
+Connect **J3 on the interface** to **J5 on the sound brick**. Match pin 1 (GND) at both ends. The **five mode jumpers** are J1, J2, J4, J6 and J7. Move all five together. The six pins on J5 carry the Arduino signals and power.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/1e981500-1e2c-42e4-a8cb-f3e38fae43b3" width="48%" alt="Programming interface layout">
@@ -123,7 +147,7 @@ Connect **J3 on the interface** to **J5 on the sound brick**. Match pin 1 (GND) 
 
 The Arduino does two jobs. First it writes the audio to external flash. Then it acts as an ISP programmer for the ATtiny84A. Once the brick works, you can update either part independently.
 
-| Task | Sketch running on the Arduino | All five jumpers |
+| Task | Sketch running on the Arduino | Jumper position (J1, J2, J4, J6, J7) |
 | --- | --- | --- |
 | Write sound files | `data_upload_arduino` | **FLASH** |
 | Set fuses and upload firmware | `ArduinoISP` | **ATtiny** |
@@ -132,6 +156,11 @@ The Arduino does two jobs. First it writes the audio to external flash. Then it 
   <img src="https://github.com/user-attachments/assets/10eb5485-d6c6-4511-9697-05e234574836" width="640" alt="Arduino, programming interface and sound brick"><br>
   <sub><em>Arduino, programming interface and sound brick</em></sub>
 </p>
+
+> [!IMPORTANT]
+> **Check the contacts before both uploads.** With power disconnected, check that the headers, adapter and jumpers are fully seated. Check continuity through the cable if a connection feels loose. Keep the adapter steady throughout programming.
+>
+> A successful Arduino sketch upload only confirms that the sketch reached the Arduino. Programming the ATtiny84A and writing the sound files are separate operations. Even if the IDE reports success and Python prints `Upload done!`, a poor contact during the flash upload can leave the brick silent. The Python uploader does no readback verification.
 
 ### Upload the sounds
 
@@ -148,9 +177,6 @@ python sound_upload_python.py
 
 With the supplied files, expect **18 files** followed by flash usage statistics. Check the entire log for errors. The uploader prints `Upload done!` without reading the data back, so use the [first test](#first-test) to confirm playback.
 
-<details>
-<summary>Show the Arduino sketch, Python settings and upload log</summary>
-
 <p align="center">
   <img src="https://github.com/user-attachments/assets/385d024e-be89-4d0b-899f-459c36bac887" width="100%" alt="Uploading the flash writer to the Arduino"><br>
   <sub><em>Uploading the flash writer to the Arduino</em></sub>
@@ -165,8 +191,6 @@ With the supplied files, expect **18 files** followed by flash usage statistics.
   <img src="https://github.com/user-attachments/assets/21db16ee-01e8-49d2-b953-b69d889bc1e1" width="100%" alt="Upload log and flash usage"><br>
   <sub><em>Upload log and flash usage</em></sub>
 </p>
-
-</details>
 
 ### Program the ATtiny84A
 
@@ -190,9 +214,6 @@ With the supplied files, expect **18 files** followed by flash usage statistics.
 4. On a new chip or after changing the clock settings, choose **Tools → Burn Bootloader**. With the **No bootloader** board selected, this sets the fuses, including the clock configuration.
 5. Choose **Sketch → Upload Using Programmer** to write the firmware to the ATtiny84A.
 
-<details>
-<summary>Show ArduinoISP, the reset capacitor, board settings and firmware upload</summary>
-
 <p align="center">
   <img src="https://github.com/user-attachments/assets/f2d5bd1c-0a1c-47b2-90d7-1ebc37d6423c" width="100%" alt="Uploading ArduinoISP"><br>
   <sub><em>Uploading ArduinoISP</em></sub>
@@ -212,8 +233,6 @@ With the supplied files, expect **18 files** followed by flash usage statistics.
   <img src="https://github.com/user-attachments/assets/40446766-0c38-466b-86e6-7b3082f32ced" width="100%" alt="Uploading the sound brick firmware"><br>
   <sub><em>Uploading the sound brick firmware</em></sub>
 </p>
-
-</details>
 
 ## First test
 
@@ -245,15 +264,31 @@ After 15 minutes of operation at 3 W output, I took these images with an Xinfrar
 
 ## Troubleshooting
 
+### Programming and uploads
+
 | Symptom | What to check |
 | --- | --- |
 | Python cannot find `sounds` | Run the script from the `software` directory. |
 | Serial port busy or no response | Close the Serial Monitor, check `PORT` and confirm that the Arduino is running the flash writer. |
+| Python reports an erase, page or table write error | Stop the script. Disconnect power, reseat the adapter and check D10–D13, GND and 3.3 V. Select **FLASH**, reconnect and repeat the complete upload. Check the log for errors even if it ends with `Upload done!`. |
+| The IDE cannot read the ATtiny signature | Confirm that ArduinoISP is on the Uno or Nano and **Arduino as ISP** is selected. Check the **ATtiny** jumper positions, RESET, SPI connections and target power. |
+| The Arduino no longer accepts a sketch | Remove the optional capacitor from the Arduino RESET pin, disconnect the brick and select the Uno or Nano again. |
+| The flash writer won’t compile | Open the inner `data_upload_arduino` folder. Check that the sketch, `w25qxx.c` and `w25qxx.h` are together. |
+
+### Playback and power
+
+Start with the train stopped. The startup horn plays without a motor command, so it helps narrow down the fault. If you hear it, test the receiver input before reprogramming the brick.
+
+| Symptom | What to check |
+| --- | --- |
 | Upload finishes but the brick is silent | Check the 3.3 V supply, cable orientation and all five jumper positions. Repeat the flash upload in **FLASH** mode. Test with PF power and check RV1 and J1. |
 | Startup horn works but there are no chuffs | Check that the motor and brick share a receiver port. Inspect C1 and C2 at J2 and the signal path through D1 to PA2. |
+| The wrong clips play | Check the sorted file list in the upload log. A missing or extra file can shift the sound IDs. Restore the numbering and upload the full set again. |
+| Audio sounds noisy or distorted | Turn down RV1. Check that the clips are unsigned 8-bit mono PCM with no WAV header and that both speaker wires go to J1. |
+| Speed changes seem delayed during a horn | The firmware waits for the horn to finish before reading the speed again. Longer replacement horns extend this pause. |
 | Sounds play much too slowly | Check the 8 MHz internal clock setting, burn the fuses again and upload the firmware. |
 | The brick resets when the motor starts | Check the battery voltage under load and try a battery box with more current capacity. |
 
-If you’d like a fully assembled brick, have a question or spot an error in this guide, feel free to email me.
+If you have a question or spot an error in this guide, feel free to email me.
 
 [Back to contents](#contents)
