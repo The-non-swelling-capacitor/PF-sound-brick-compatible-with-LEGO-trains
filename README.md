@@ -81,7 +81,7 @@ D2 protects the regulator input against reverse polarity. The regulator supplies
 
 Connect the speaker across **both pins of J1**. Both outputs are driven, so keep both speaker leads isolated from ground. R5 and R6 set the amplifier’s power limit. I added R9 and C11 to delay amplifier startup by about a second and reduce the power-on pop.
 
-**Optional button.** SW1 and R13 can be left unpopulated. The current firmware ignores the button. You could add a handler to trigger the horn manually.
+**Optional button.** SW1 and R13 can be left unpopulated. The current firmware ignores the button. You could add a handler to trigger the horn manually or you can use it in any different project of your choice to switch between the sounds for example. 
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/a2d2814d-e4e1-420a-90c7-e1418e54d6cc" width="100%" alt="Sound brick PCB layout"><br>
