@@ -264,17 +264,6 @@ After 15 minutes of operation at 3 W output, I took these images with an Xinfrar
 
 ## Troubleshooting
 
-### Programming and uploads
-
-| Symptom | What to check |
-| --- | --- |
-| Python cannot find `sounds` | Run the script from the `software` directory. |
-| Serial port busy or no response | Close the Serial Monitor, check `PORT` and confirm that the Arduino is running the flash writer. |
-| Python reports an erase, page or table write error | Stop the script. Disconnect power, reseat the adapter and check D10–D13, GND and 3.3 V. Select **FLASH**, reconnect and repeat the complete upload. Check the log for errors even if it ends with `Upload done!`. |
-| The IDE cannot read the ATtiny signature | Confirm that ArduinoISP is on the Uno or Nano and **Arduino as ISP** is selected. Check the **ATtiny** jumper positions, RESET, SPI connections and target power. |
-| The Arduino no longer accepts a sketch | Remove the optional capacitor from the Arduino RESET pin, disconnect the brick and select the Uno or Nano again. |
-| The flash writer won’t compile | Open the inner `data_upload_arduino` folder. Check that the sketch, `w25qxx.c` and `w25qxx.h` are together. |
-
 ### Playback and power
 
 Start with the train stopped. The startup horn plays without a motor command, so it helps narrow down the fault. If you hear it, test the receiver input before reprogramming the brick.
