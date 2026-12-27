@@ -5,9 +5,7 @@ The PF Sound Brick adds sound effects to trains and other projects that use LEGO
   <img src="https://github.com/user-attachments/assets/ee2a08a3-d931-4516-821f-0df58a731d78" width="50%" alt="p2"><br>
   <sub><em>PF Sound Brick</em></sub>
 </p>
-An ATtiny84A microcontroller measures the PWM pulses from the LEGO Power Functions IR receiver to determine the selected speed. It then reads the matching sound clips from a W25Q32 SPI flash chip and plays them through a TPA3118 audio amplifier.
 
-The amplifier can deliver up to 10 W. A 10 kΩ potentiometer lets you adjust the volume to suit your speaker. I plan to use a miniature 3 W speaker in my build.
 Quick links
 - How it works and circuit schematics
 - Programming interface
@@ -30,6 +28,10 @@ You can buy compatible connectors on eBay or cut the connector off a spare LEGO 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/1f54d1c1-1048-41e6-b4c4-8cd26a5eb168" width="400" alt="Input connector"><br><sub><em>Input connector</em></sub>
 </p>
+An ATtiny84A microcontroller measures the PWM pulses from the LEGO Power Functions IR receiver to determine the selected speed. It then reads the matching sound clips from a W25Q32 SPI flash chip and plays them through a TPA3118 audio amplifier.
+
+The amplifier can deliver up to 10 W. A 10 kΩ potentiometer lets you adjust the volume to suit your speaker. I plan to use a miniature 3 W speaker in my build.
+
 C1 and C2 feed a bridge rectifier so that the microcontroller receives pulses of the same polarity in both directions of travel. A voltage divider reduces the signal level before it reaches pin 11 of the ATtiny84A.
 
 Diode D2 protects the regulator input against reverse polarity. The linear regulator supplies 3.3 V to the microcontroller and the W25Q32 flash chip. The chip retains the sound files when power is off. You can replace them using the included software.
