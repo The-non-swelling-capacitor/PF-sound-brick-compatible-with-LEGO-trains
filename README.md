@@ -94,16 +94,16 @@ if everything is ok, the upload is done. make sure your connections are OK, othe
 disconnect the sound brick and upload arduino ISP sketch from examples to your arduino nano/uno
 <img width="1920" height="1030" alt="04" src="https://github.com/user-attachments/assets/f2d5bd1c-0a1c-47b2-90d7-1ebc37d6423c" />
 
-switch the switches to position attiny
+switch the switches to position attiny. connecting 10 uF capacitor between rst and gnd of arduino nano/uno is a good idea.
 <img width="4080" height="3060" alt="20261227_161934" src="https://github.com/user-attachments/assets/f2579354-93c2-4b2f-a1d4-f140f3184391" />
 
-connect the sound brick back and burn the bootloader according instructions.
+connect the sound brick back and burn the bootloader on your ATtiny84 according instructions.
 <img width="1920" height="1032" alt="06" src="https://github.com/user-attachments/assets/f4733ef5-4c43-4076-a58b-b1c4848ded93" />
 
 if everything is ok, click upload and your brick is fully programmed. 
 <img width="1920" height="1032" alt="08" src="https://github.com/user-attachments/assets/40446766-0c38-466b-86e6-7b3082f32ced" />
 
-Next power it up and test.
+Next set the amplifier power through RV1 trimmer according to your speaker. Test it while the board is powered from your LEGO. Start low and go higher until your are satisfied with the speaker loudness. Be careful! never exceed the maximum power rating of your speaker! The maximum power of the amplifier is up to 10 W.
 
 
 
