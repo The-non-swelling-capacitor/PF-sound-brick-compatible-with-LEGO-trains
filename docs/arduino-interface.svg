@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="586" viewBox="0 0 1120 586" font-family="Arial, sans-serif" font-size="21" fill="#152e43">
+<title>Arduino Uno or classic Nano to PF programming interface</title>
+<rect width="1120" height="586" rx="18" fill="#f3f7fa"/>
+<text x="36" y="46" font-size="28" font-weight="bold">PF Sound Brick  /  Programming cable</text>
+<text x="36" y="81">Interface shown from above. On the Arduino, follow the printed pin names.</text>
+<rect x="34" y="109" width="445" height="385" rx="16" fill="#16364b"/>
+<rect x="855" y="109" width="230" height="385" rx="16" fill="#086965"/>
+<g fill="white" text-anchor="middle" font-weight="bold">
+<text x="249" y="145">Programming interface</text>
+<text x="970" y="145">Arduino</text>
+<text x="87" y="183">J3</text><text x="420" y="183">J5</text><text x="970" y="183">Uno / Nano</text>
+<text x="246" y="183" font-size="17">MODE SELECT</text>
+</g>
+<circle cx="60" cy="216" r="8" fill="#efcb83"/><text x="80" y="223" fill="white" font-size="18">GND</text>
+<circle cx="60" cy="252" r="8" fill="#efcb83"/><text x="80" y="259" fill="white" font-size="18">RST</text>
+<circle cx="60" cy="288" r="8" fill="#efcb83"/><text x="80" y="295" fill="white" font-size="18">CS</text>
+<circle cx="60" cy="324" r="8" fill="#efcb83"/><text x="80" y="331" fill="white" font-size="18">DI</text>
+<circle cx="60" cy="360" r="8" fill="#efcb83"/><text x="80" y="367" fill="white" font-size="18">DO</text>
+<circle cx="60" cy="396" r="8" fill="#efcb83"/><text x="80" y="403" fill="white" font-size="18">CLK</text>
+<circle cx="60" cy="432" r="8" fill="#efcb83"/><text x="80" y="439" fill="white" font-size="18">3V3</text>
+<g transform="translate(175 217)"><text fill="white" y="7" font-size="18">J6</text><rect x="35" y="-15" width="111" height="30" rx="4" fill="#091e30"/><circle cx="55" r="7" fill="#efcb83"/><circle cx="90" r="7" fill="#efcb83"/><circle cx="125" r="7" fill="#efcb83"/></g>
+<g transform="translate(175 261)"><text fill="white" y="7" font-size="18">J7</text><rect x="35" y="-15" width="111" height="30" rx="4" fill="#091e30"/><circle cx="55" r="7" fill="#efcb83"/><circle cx="90" r="7" fill="#efcb83"/><circle cx="125" r="7" fill="#efcb83"/></g>
+<g transform="translate(175 305)"><text fill="white" y="7" font-size="18">J4</text><rect x="35" y="-15" width="111" height="30" rx="4" fill="#091e30"/><circle cx="55" r="7" fill="#efcb83"/><circle cx="90" r="7" fill="#efcb83"/><circle cx="125" r="7" fill="#efcb83"/></g>
+<g transform="translate(175 349)"><text fill="white" y="7" font-size="18">J2</text><rect x="35" y="-15" width="111" height="30" rx="4" fill="#091e30"/><circle cx="55" r="7" fill="#efcb83"/><circle cx="90" r="7" fill="#efcb83"/><circle cx="125" r="7" fill="#efcb83"/></g>
+<g transform="translate(175 393)"><text fill="white" y="7" font-size="18">J1</text><rect x="35" y="-15" width="111" height="30" rx="4" fill="#091e30"/><circle cx="55" r="7" fill="#efcb83"/><circle cx="90" r="7" fill="#efcb83"/><circle cx="125" r="7" fill="#efcb83"/></g>
+<text x="186" y="443" fill="#b9edef" font-size="16">FLASH</text><text x="274" y="443" fill="#b9edef" font-size="16">ATtiny</text>
+<g transform="translate(0 215)" font-weight="bold">
+<text x="425" y="7" text-anchor="end" fill="white">GND</text>
+<path d="M455 0H879" stroke="#25394a" stroke-width="6"/>
+<circle cx="455" r="13" fill="#fff"/><text x="455" y="6" text-anchor="middle" font-size="17">1</text><circle cx="879" r="9" fill="#fff"/>
+<rect x="575" y="-17" width="184" height="34" fill="#f3f7fa"/>
+<text x="667" y="7" text-anchor="middle">Ground</text>
+<text x="911" y="7" fill="white">GND</text></g>
+<g transform="translate(0 264)" font-weight="bold">
+<text x="425" y="7" text-anchor="end" fill="white">10</text>
+<path d="M455 0H879" stroke="#a55408" stroke-width="6"/>
+<circle cx="455" r="13" fill="#fff"/><text x="455" y="6" text-anchor="middle" font-size="17">2</text><circle cx="879" r="9" fill="#fff"/>
+<rect x="575" y="-17" width="184" height="34" fill="#f3f7fa"/>
+<text x="667" y="7" text-anchor="middle">CS / RESET</text>
+<text x="911" y="7" fill="white">D10</text></g>
+<g transform="translate(0 313)" font-weight="bold">
+<text x="425" y="7" text-anchor="end" fill="white">11</text>
+<path d="M455 0H879" stroke="#1766b1" stroke-width="6"/>
+<circle cx="455" r="13" fill="#fff"/><text x="455" y="6" text-anchor="middle" font-size="17">3</text><circle cx="879" r="9" fill="#fff"/>
+<rect x="575" y="-17" width="184" height="34" fill="#f3f7fa"/>
+<text x="667" y="7" text-anchor="middle">MOSI</text>
+<text x="911" y="7" fill="white">D11</text></g>
+<g transform="translate(0 362)" font-weight="bold">
+<text x="425" y="7" text-anchor="end" fill="white">12</text>
+<path d="M455 0H879" stroke="#7a40b4" stroke-width="6"/>
+<circle cx="455" r="13" fill="#fff"/><text x="455" y="6" text-anchor="middle" font-size="17">4</text><circle cx="879" r="9" fill="#fff"/>
+<rect x="575" y="-17" width="184" height="34" fill="#f3f7fa"/>
+<text x="667" y="7" text-anchor="middle">MISO</text>
+<text x="911" y="7" fill="white">D12</text></g>
+<g transform="translate(0 411)" font-weight="bold">
+<text x="425" y="7" text-anchor="end" fill="white">13</text>
+<path d="M455 0H879" stroke="#00805f" stroke-width="6"/>
+<circle cx="455" r="13" fill="#fff"/><text x="455" y="6" text-anchor="middle" font-size="17">5</text><circle cx="879" r="9" fill="#fff"/>
+<rect x="575" y="-17" width="184" height="34" fill="#f3f7fa"/>
+<text x="667" y="7" text-anchor="middle">SCK</text>
+<text x="911" y="7" fill="white">D13</text></g>
+<g transform="translate(0 460)" font-weight="bold">
+<text x="425" y="7" text-anchor="end" fill="white">3V3</text>
+<path d="M455 0H879" stroke="#c23042" stroke-width="6"/>
+<circle cx="455" r="13" fill="#fff"/><text x="455" y="6" text-anchor="middle" font-size="17">6</text><circle cx="879" r="9" fill="#fff"/>
+<rect x="575" y="-17" width="184" height="34" fill="#f3f7fa"/>
+<text x="667" y="7" text-anchor="middle">3.3 V</text>
+<text x="911" y="7" fill="white">3.3 V</text></g>
+<text x="36" y="533" font-weight="bold">J3 goes to the sound brick. Set all five jumpers to the same side before powering up.</text>
+<text x="36" y="565" fill="#ac2537" font-weight="bold">Disconnect the PF battery. Use 3.3 V on J5 pin 6. Never use 5 V.</text>
+</svg>
