@@ -23,7 +23,7 @@ The PF Sound Brick adds steam locomotive sounds to a LEGO® Power Functions trai
 ## What you’ll need
 
 - Two assembled PCBs, the sound brick and the programming interface. The [build files](#parts-and-build-files) include schematics, Gerbers and a bill of materials for each board.
-- A seven-wire programming cable. My setup uses a 2.54 mm to 1.27 mm adapter between the interface and the brick.
+- A seven-wire programming cable. My setup uses a homemade 2.54 mm to 1.27 mm adapter between the interface and the brick.
 - A Power Functions IR receiver, a battery box and a four-wire PF plug. You can reuse the plug from a spare PF cable or buy a compatible connector on eBay.
 - A speaker that fits the [enclosure](#enclosure). I designed it around a 22 mm, 4 Ω, 3 W speaker.
 - A classic Arduino Uno or Nano, a USB cable and leads for the programming interface.
