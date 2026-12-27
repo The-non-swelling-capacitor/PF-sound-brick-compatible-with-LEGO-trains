@@ -67,7 +67,10 @@ Use 3.3 V for the flash chip. Never connect the Arduino’s 5 V outputs directly
 </p>
 Set all five jumpers to the same position. Choose FLASH to upload sound files or ATtiny to program the microcontroller.
 Enclosure
-<img width="1024" height="778" alt="image" src="https://github.com/user-attachments/assets/1f54d1c1-1048-41e6-b4c4-8cd26a5eb168" />Thermal testing
+<img width="1042" height="729" alt="PF_sound_brick_1" src="https://github.com/user-attachments/assets/c998476b-6739-498c-91f8-8de7cc41bada" />
+<img width="1184" height="762" alt="PF_sound_brick_2" src="https://github.com/user-attachments/assets/2b3577c8-c302-4426-9699-af54bc3dc566" />
+
+Thermal testing
 <p align="center">
   <img src="https://github.com/user-attachments/assets/3cc9a5f1-7927-4b1a-b290-0713dff6cb5c" width="49%" alt="back">
   <img src="https://github.com/user-attachments/assets/9c7cb646-0264-4170-94c4-86ab9a43de9d" width="49%" alt="front"><br>
