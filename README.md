@@ -72,6 +72,7 @@ Set all five jumpers to the same position. Choose FLASH to upload sound files or
 Enclosure
 <img width="1042" height="729" alt="PF_sound_brick_1" src="https://github.com/user-attachments/assets/c998476b-6739-498c-91f8-8de7cc41bada" />
 <img width="1184" height="762" alt="PF_sound_brick_2" src="https://github.com/user-attachments/assets/2b3577c8-c302-4426-9699-af54bc3dc566" />
+enclosure is made for this speaker i found at digikey: https://www.digikey.cz/cs/products/detail/pui-audio-inc/AS02204MR-2/24385609?s=N4IgTCBcDaIMoAUCiBBA0kgSgAjGAsvtgMwDq2AHAPIASRxADAzQFqUMAiAQiALoC%2BQA
 
 Thermal testing
 <p align="center">
