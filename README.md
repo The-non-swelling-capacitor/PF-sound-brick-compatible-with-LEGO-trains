@@ -220,7 +220,7 @@ With the supplied files, expect **18 files** followed by flash usage statistics.
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/f2579354-93c2-4b2f-a1d4-f140f3184391" width="640" alt="Arduino reset capacitor and interface setup"><br>
+  <img src="https://github.com/user-attachments/assets/f2579354-93c2-4b2f-a1d4-f140f3184391" width="640" alt="Arduino interface setup"><br>
   <sub><em>Arduino reset capacitor and interface setup</em></sub>
 </p>
 
