@@ -3,9 +3,8 @@
 The PF Sound Brick adds steam locomotive sounds to a LEGO® Power Functions train. Plug it into the same IR receiver port as the motor. The chuffs speed up as you turn the dial, the horn sounds automatically, and the brakes squeal when you stop.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/26915472-ae3e-4f76-8ba2-372f83f34d31" width="48%" alt="PF Sound Brick">
-  <img src="https://github.com/user-attachments/assets/ee2a08a3-d931-4516-821f-0df58a731d78" width="48%" alt="Assembled sound brick"><br>
-  <sub><em>PF Sound Brick · Assembled sound brick</em></sub>
+  <img src="https://github.com/user-attachments/assets/7ffaadd9-90b0-4aad-b440-4a94e1811910" width="57%" alt="PF Sound Brick with speaker and LEGO Power Functions cable">
+  <img src="https://github.com/user-attachments/assets/730a84b6-9962-4e15-97db-1915d7db2ac2" width="39%" alt="PCB connections — 4-pin LEGO Power Functions, 7-pin programming header and 2-pin speaker">
 </p>
 
 ## Contents
