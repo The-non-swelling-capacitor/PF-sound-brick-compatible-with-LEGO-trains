@@ -9,6 +9,10 @@ The included sounds recreate a steam locomotive. Plug it into the same IR receiv
   <img src="https://github.com/user-attachments/assets/730a84b6-9962-4e15-97db-1915d7db2ac2" width="39%" alt="PCB connections — 4-pin LEGO Power Functions, 7-pin programming header and 2-pin speaker">
 </p>
 
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=zHEnHFUex8s">Watch the PF Sound Brick in action on YouTube</a>
+</p>
+
 ## Contents
 
 1. [What you’ll need](#what-youll-need) · [Battery box](#battery-box)
