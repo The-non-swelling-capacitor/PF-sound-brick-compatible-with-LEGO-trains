@@ -297,7 +297,7 @@ If you enjoy my work and would like to support future projects, you're welcome t
     <td>
       <strong>IBAN:</strong> BE78905338644686<br>
       <strong>BIC/SWIFT:</strong> TRWIBEB1XXX<br>
-      <strong>LINK:</strong> https://wise.com/pay/r/N8C8KZ9dz8W4b5k
+      <strong>QRCODELINK:</strong> https://wise.com/pay/r/N8C8KZ9dz8W4b5k
     </td>
     <td align="center">
       <img src="https://github.com/user-attachments/assets/6404d482-e59f-4c25-8b63-6151bfd0b03b" width="175">
