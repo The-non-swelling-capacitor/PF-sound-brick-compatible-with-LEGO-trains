@@ -301,7 +301,6 @@ If you enjoy my work and would like to support future projects, you're welcome t
     </td>
     <td align="center">
       <img src="https://github.com/user-attachments/assets/6404d482-e59f-4c25-8b63-6151bfd0b03b" width="175">
-      
     </td>
   </tr>
 </table>
