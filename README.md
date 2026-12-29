@@ -300,6 +300,7 @@ If you enjoy my work and would like to support future projects, you're welcome t
     </td>
     <td align="center">
       <img src="https://github.com/user-attachments/assets/bffc785f-3fc2-4b1f-bb2e-265fcc83782a" width="176" alt="QR code for bank transfer">
+      
     </td>
   </tr>
 </table>
