@@ -1,3 +1,4 @@
+<img width="661" height="663" alt="Screenshot_20261229_175759_Wise" src="https://github.com/user-attachments/assets/87698e2b-2dce-4f43-b792-60eae93543d6" />
 # PF Sound Brick for LEGO® Trains
 
 The PF Sound Brick is a customizable sound module for LEGO® Power Functions trains. You can load your own sounds and edit the firmware to choose when and how they play.
@@ -295,12 +296,12 @@ If you enjoy my work and would like to support future projects, you're welcome t
 <table>
   <tr>
     <td>
-      <strong>IBAN:</strong> CZ4927000000001630857003<br>
-      <strong>BIC/SWIFT:</strong> BACXCZPP<br>
+      <strong>IBAN:</strong> BE78905338644686<br>
+      <strong>BIC/SWIFT:</strong> TRWIBEB1XXX<br>
       <strong>LINK:</strong> https://wise.com/pay/r/N8C8KZ9dz8W4b5k
     </td>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/bffc785f-3fc2-4b1f-bb2e-265fcc83782a" width="176" alt="QR code for bank transfer">
+      <img src="https://github.com/user-attachments/assets/6404d482-e59f-4c25-8b63-6151bfd0b03b"<img width="661" height="663" 
       
     </td>
   </tr>
