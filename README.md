@@ -288,7 +288,7 @@ If you have a question or spot an error in this guide, feel free to email me.
 
 ## ☕ Support my project
 
-I develop these projects in my spare time and share them freely with the community.
+I develop these projects for fun in my spare time and share them freely with the community.
 
 If you enjoy my work and would like to support future projects, you're welcome to make a small voluntary donation.
 
