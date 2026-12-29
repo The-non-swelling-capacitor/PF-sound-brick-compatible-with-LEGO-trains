@@ -296,7 +296,8 @@ If you enjoy my work and would like to support future projects, you're welcome t
   <tr>
     <td>
       <strong>IBAN:</strong> CZ4927000000001630857003<br>
-      <strong>BIC/SWIFT:</strong> BACXCZPP
+      <strong>BIC/SWIFT:</strong> BACXCZPP<br>
+      <strong>https://wise.com/pay/r/N8C8KZ9dz8W4b5k
     </td>
     <td align="center">
       <img src="https://github.com/user-attachments/assets/bffc785f-3fc2-4b1f-bb2e-265fcc83782a" width="176" alt="QR code for bank transfer">
