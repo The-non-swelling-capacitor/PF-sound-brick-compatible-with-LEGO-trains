@@ -19,6 +19,7 @@ I develop these projects in my spare time as a hobby and share them freely with 
 If you enjoy my work and would like to support future projects, you're welcome to make a small voluntary donation.
 
 IBAN: CZ4927000000001630857003
+
 BIC/SWIFT: BACXCZPP
 <img width="1125" height="1125" alt="QR" src="https://github.com/user-attachments/assets/bffc785f-3fc2-4b1f-bb2e-265fcc83782a" />
 
