@@ -13,7 +13,7 @@ The included sounds recreate a steam locomotive. Plug it into the same IR receiv
   <a href="https://www.youtube.com/watch?v=zHEnHFUex8s">Watch the PF Sound Brick in action on YouTube</a>
 </p>
 
-## ☕ Support my hobby
+## ☕ Support my project
 I develop these projects in my spare time as a hobby and share them freely with the community.
 
 If you enjoy my work and would like to support future projects, you're welcome to make a small voluntary donation.
